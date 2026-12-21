@@ -1,0 +1,8 @@
+{
+  "name":"yunfan-personal-agent",
+  "version":"2.0.0",
+  "private":true,
+  "license":"MIT",
+  "engines":{"node":">=22"},
+  "scripts":{"build":"node build.cjs","test":"node build.cjs && node --test agent/tests/*.test.mjs && node tests/studio.cjs && node tests/proposal.cjs","preview":"python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"}
+}

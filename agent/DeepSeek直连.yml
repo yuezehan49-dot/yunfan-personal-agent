@@ -1,0 +1,17 @@
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      yunfan-deepseek:
+        displayName: DeepSeek 官方直连
+        apiKeyEnv: DEEPSEEK_API_KEY
+        api: openai-completions
+        baseURL: https://api.deepseek.com
+        models:
+          - id: deepseek-flash
+          - id: deepseek-v4-pro
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: yunfan-deepseek
+    model: deepseek-flash

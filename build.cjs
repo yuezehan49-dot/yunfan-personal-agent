@@ -1,0 +1,7 @@
+const fs=require('node:fs'),vm=require('node:vm')
+process.chdir(__dirname)
+const read=x=>fs.readFileSync('studio/'+x,'utf8')
+const html=read('index.html').replace('<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pinterest.css"><link rel="stylesheet" href="system.css">','<style>'+read('style.css')+read('pinterest.css')+read('system.css')+'</style>').replace(/<script src="([^"]+)"><\/script>/g,(_,file)=>'<script>\n'+read(file).replace(/<\/script/gi,'<\\/script')+'\n</script>')
+fs.mkdirSync('dist',{recursive:true})
+fs.writeFileSync('dist/studio.html','<!--\n'+read('LICENSE.txt')+'\n-->\n'+html)
+fs.copyFileSync('docs/proposal.html','dist/index.html')

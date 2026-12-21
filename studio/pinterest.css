@@ -1,0 +1,48 @@
+
+body{--nav:84px;--gray:#646464;--line:#e9e9e9;background:white;color:#181818}
+aside{padding:0 8px;background:white;border-color:var(--line);z-index:5}
+button.brand,.brandText,.pinHome button:not(.primary),.menuGrid button,.newItem,#findings button{border:0;background:transparent;color:#191919;padding:0;box-shadow:none}
+button.brand{height:78px;justify-content:center}
+nav button{flex-direction:column;justify-content:center;color:#252525;height:64px;font-size:12px;gap:5px;padding:0;margin:3px 0;border-radius:17px}
+nav .on,nav button:hover,.menuGrid button:hover,.newItem:hover,#findings button:hover,.pinHome .heart:hover{background:#f1f1f1;color:#111}
+nav .on svg{stroke-width:2.6}
+body>header{height:78px;border:0;gap:17px;padding:0 26px}
+.brandText{font-size:19px;font-weight:750}
+#crumb{color:#767676}
+.avatar{width:38px;height:38px;padding:0;background:#ffdfdc;border:0;color:#952033;font-weight:bold}
+.omni{position:relative;display:flex;align-items:center;flex:1;min-width:0}
+.omni svg{position:absolute;left:17px;color:#666}
+#omnibox{background:#f0f0f0;border:none;border-radius:30px;width:100%;padding:0 20px 0 47px;height:48px;font-size:15px}
+#omnibox:hover{background:#e7e7e7}
+#omnibox:focus{outline:3px solid #b8d8fa}
+#findings{position:absolute;top:55px;background:white;border-radius:18px;padding:10px;box-shadow:0 5px 28px #0002;z-index:50;width:100%;max-height:65vh;overflow:auto}
+#findings button,.menuGrid button,.newItem{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px;text-align:left;border-radius:12px;gap:10px}
+#findings small{flex:none}
+.menuGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.menuGrid b{display:block;padding:10px}
+.primary,.primary:hover{background:#e60023;color:white;border:0;border-radius:25px;box-shadow:none;font-weight:600}
+.primary:hover{background:#c9001f}
+.pinHome{padding:18px 26px 45px;max-width:1500px}
+.homeHeading,.pinInfo,.pinTabs{display:flex;align-items:center;justify-content:space-between}
+.homeHeading h1{font-size:29px;line-height:1.4;margin-top:3px}
+.homeHeading .primary{padding:13px 22px;font-size:15px}
+.pinTabs{justify-content:center;gap:27px;margin:-30px 0 26px}
+.pinTabs button{font-size:15px;font-weight:600;border-radius:0;padding-bottom:8px!important;position:relative}
+.pinTabs .chosen:after,.pinTabs button:hover:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#141414;border-radius:9px}
+.pinGrid{columns:4;column-gap:20px}
+.pinCard{display:inline-block;vertical-align:top;width:100%;break-inside:avoid;margin-bottom:22px}
+.pinCover{display:block;width:100%;overflow:hidden;border-radius:21px}
+.pinCover svg{display:block;transition:.22s}
+.pinCover:hover svg{filter:brightness(.91);transform:scale(1.035)}
+.pinInfo{padding:10px 2px 0 6px;align-items:flex-start}
+.pinInfo button:first-child{text-align:left;min-width:0;overflow-wrap:anywhere}
+.pinInfo b,.pinInfo small{display:block}
+.pinInfo b{font-size:16px;margin-bottom:4px}
+.pinInfo button:hover b{text-decoration:underline}
+.pinInfo .heart{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%}
+.pinHome .heart.liked{color:#e60023}
+@media(max-width:1199px){.pinGrid{columns:3;column-gap:16px}}
+@media(max-width:920px){.pinTabs{margin:18px 0}.pinGrid{columns:2}.pinHome{padding:10px 18px}#crumb{display:none}}
+@media(max-width:730px){aside{padding:3px 8px;border:0}nav button{min-width:58px;height:54px;gap:2px}button.brand{display:none}body>header{padding:0 12px;gap:10px;height:64px}.brandText{font-size:16px}#omnibox{height:42px;font-size:13px}.pinHome{padding:12px}.pinTabs{gap:13px;justify-content:flex-start;overflow:auto}.pinTabs button{white-space:nowrap;font-size:13px}.pinGrid{column-gap:10px}.pinInfo b{font-size:14px}.pinInfo{padding-left:2px}.pinInfo .heart{width:25px;height:25px}.homeHeading h1{font-size:23px}.menuGrid{grid-template-columns:1fr 1fr}.newItem{display:grid}#findings{position:fixed;top:130px;left:3%;width:94%}}
+
+@media(max-width:360px){.pinGrid{columns:1}.brandText,.homeHeading small{display:none}.homeHeading h1{font-size:19px}.homeHeading .primary{font-size:13px;padding:9px}.menuGrid{grid-template-columns:1fr}}
