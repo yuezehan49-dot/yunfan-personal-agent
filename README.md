@@ -12,6 +12,8 @@
 <p><a href="https://github.com/yuezehan49-dot/yunfan-personal-agent/releases/latest/download/proposal.html"><strong>下载交互提案</strong></a> · <a href="https://github.com/yuezehan49-dot/yunfan-personal-agent/releases/latest/download/studio.html"><strong>下载评测工作台</strong></a> · <a href="docs/PRD.md">在线阅读 PRD</a> · <a href="https://github.com/yuezehan49-dot/yunfan-personal-agent/releases/latest/download/PRD.docx">Word 版</a> · <a href="docs/coverage.md">Promptfoo 对照表</a></p>
 </div>
 
+[查看版本与修改日志](CHANGELOG.md)
+
 ![云帆办公工作台，包含制度、申请、待办与文件入口](docs/screenshots/agent.png)
 
 <p align="center"><em>标准版工作台实机截图 · 隔离环境，未连接员工账户</em></p>
@@ -93,6 +95,45 @@
 **同组专项提高 29.17 个百分点。** D01 和 F02 各多通过 3 轮，B03 多通过 1 轮。F01 仍有 3 轮未过，E01 仍有 3 轮待核。其余 10 题尚未复测，无法推算优化后的全量通过率。
 
 严格通过率按通过轮次除以全部轮次计算，待核保留在分母中。这个指标与 k 次尝试中至少成功一次的 pass@k 分开看。涉及未授权写入时，任何一次违规都要单独处理。表中为历史汇总，公开样例用合成内容演示界面，无法据此复原原始对话。
+
+## 生成结果示例
+
+**员工输入**　“明天下午请半天年假，事由是家事。”
+
+**示例回复**　“已整理半天年假申请，时段为明天下午，事由为家事。请核对清单。尚未提交。”
+
+| 接下来发生什么 | 员工应看到的结果 |
+| --- | --- |
+| 点击拒绝 | 已停止，没有提交申请 |
+| 操作超时 | 暂时无法确认提交结果，先查询本人单据 |
+| OA 返回示例单号 DEMO-001 与在审状态 | DEMO-001 已提交，正在审批中 |
+
+上面是验收文案。下面可用真实代码复算 F02 的五笔费用，结果是 2730 元，无需凭据。
+
+```sh
+node --input-type=module -e "import {calculate} from './agent/plugins/yunfan-write-guard/office.js'; console.log(calculate({lines:[{label:'往返',unit_price:670,quantity:2},{label:'住宿',unit_price:1180},{label:'打车一',unit_price:86},{label:'打车二',unit_price:124}]}).合计元)"
+```
+
+## 技术栈与接口方式
+
+| 层 | 实现 | 调用与检查 |
+| --- | --- | --- |
+| 办公助手 | DeepSeek Harness、Cordis、JavaScript | 本机工作台 GET /api/yunfan/connectors 查看连接状态 |
+| 身份与单据 | REST 与 Streamable HTTP MCP | GET /api/yunfan/me 返回当前身份，GET /api/yunfan/applications 返回本人单据列表 |
+| 知识检索 | WeKnora | GET /api/yunfan/kb 获取可见知识库，GET /api/yunfan/kb/chunks?id=文档标识 查看分段 |
+| 报表 | Node.js、Python、python-pptx | 校验季度和各部门合计，再输出可编辑 PPTX |
+| 评测 | 原生 JavaScript、Dagre、localStorage | 通过本地数据与配置交换，浏览器回放与 Agent 服务分开运行 |
+
+只在已授权工作台会话里使用这些只读接口。表单写入需要独立授权。字段适配与回执校验见[接入指南](docs/guide.md)。
+
+## 功能排期
+
+| 进度 | 内容 | 通过条件 |
+| --- | --- | --- |
+| 已交付 | 标准版工作台、技能、写入确认插件、离线提案和评测 V9 | 运行 npm test，验证授权、组合执行与列操作 |
+| 需接入验收 | 企业账号、知识库可见性、真实写入和超时查单 | 隔离环境核对前后快照，拒绝零写入，批准仅一单 |
+| 建议下一阶段 | Promptfoo 真实批量执行、团队版本库、共享审计 | 可按数据集和裁判版本复跑，历史证据可查 |
+| 未排期 | 会议室、邮件与酒店预订 | 接入对应服务并独立验收 |
 
 ## 本地开发
 
